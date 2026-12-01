@@ -1,0 +1,41 @@
+name: Update latest Medium post
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # daily, 6:17 am Mountain
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch newest post from the Medium feed
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          feed = "https://medium.com/feed/@daniellekduran"
+          req = urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"})
+          root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+          item = root.find("./channel/item")
+          title = item.findtext("title", "").strip()
+          url = item.findtext("link", "").split("?")[0]
+          date = parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
+          body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", "")
+          m = re.search(r"<h4[^>]*>(.*?)</h4>", body, re.S)
+          subtitle = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+          with open("latest-medium.json", "w") as f:
+              json.dump({"title": title, "url": url, "date": date, "subtitle": subtitle}, f, indent=2)
+          print(title, url, date)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add latest-medium.json
+          git diff --cached --quiet || git commit -m "Update latest Medium post"
+          git push
