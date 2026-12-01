@@ -126,3 +126,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:700px){.rows li{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 
 .contact .alt-time{margin:18px auto 0;font-size:15px;opacity:.85;max-width:60ch}
+
+/* testimonials */
+.quotes{background:var(--teal);color:var(--cream)}
+.quotes h2{color:var(--cream)}
+.quotes .kicker{color:var(--gold)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;align-items:stretch}
+.qcard{margin:0;background:rgba(245,238,213,.06);border:1px solid rgba(245,238,213,.15);border-radius:10px;padding:28px 24px;display:flex;flex-direction:column}
+.qcard blockquote{margin:0 0 20px;font-size:16px;line-height:1.65}
+.qcard blockquote::before{content:"\201C";display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:64px;line-height:.6;color:var(--gold);margin-bottom:14px}
+.qcard figcaption{margin-top:auto;font-weight:600;font-size:15px;border-top:1px solid rgba(245,238,213,.2);padding-top:14px}
+.qcard figcaption span{display:block;font-weight:400;opacity:.8;font-size:14px}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
