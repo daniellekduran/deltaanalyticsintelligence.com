@@ -124,3 +124,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .pill{display:inline-block;font-size:12px;font-weight:600;color:var(--teal);background:rgba(201,169,110,.35);padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:1px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 @media(max-width:700px){.rows li{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+
+.contact .alt-time{margin:18px auto 0;font-size:15px;opacity:.85;max-width:60ch}
